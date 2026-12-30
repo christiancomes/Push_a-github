@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="La práctica de tokens CSS del tema 5: variables en :root para color, espaciado y tipografía, demostración en DevTools, diecisiete parejas medidas con WebAIM y el modo oscuro con prefers-color-scheme.">
+    <meta name="author" content="Christian Comes">
+    <meta property="og:title" content="Portfolio 06 - Tokens CSS">
+    <meta property="og:description" content="Tokens de color, espaciado y tipografía en :root, cambio de un token en DevTools y diecisiete parejas de contraste medidas con WebAIM.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://christiancomes.github.io/Portfolio/content/posts/portfolio/portfolio06tokenscss.html">
+    <meta property="og:image" content="https://christiancomes.github.io/Portfolio/img/portfolio06/guia-estilos.jpg">
+    <title>Portfolio 06 - Tokens CSS</title>
+    <link rel="stylesheet" href="../../../styles.css">
+    <script src="../../../theme.js" defer></script>
+</head>
+
+<body>
+    <a href="#contenido">Saltar al contenido</a>
+    <header>
+        <p>Portfolio 06 - Tokens CSS</p>
+        <nav aria-label="Navegación principal">
+            <a href="../../../index.html">Inicio</a>
+            <a href="../../../sobremi.html">Sobre mí</a>
+            <a href="../../../contacto.html">Contacto</a>
+            <a href="../../../proyectos.html">Proyectos</a>
+            <a href="../nucster/inventario.html">Inventario de Nucster</a>
+            <a href="../../../cv-es.html">CV</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+            </button>
+        </nav>
+    </header>
+    <main id="contenido">
+        <article id="portfolio06" data-estado="revision">
+            <header>
+                <h1>Portfolio 06 - Tokens CSS: cambiar un valor y verlo en toda la web</h1>
+                <p>La práctica 5.1 pedía una hoja de estilos externa con variables y demostrar que cambiar una
+                    de ellas mueve varios componentes. Ya tenía <code>styles.css</code> enlazado en todas las
+                    páginas y una paleta de cuatro colores de Sanzo Wada. Lo que faltaba era el resto: el
+                    espaciado y la tipografía seguían escritos a mano en cada regla. Esta es la historia de
+                    cómo los convertí en tokens, de las diecisiete parejas que medí con WebAIM y de un error
+                    de la galería que corregí al revisarla.</p>
+            </header>
+
+            <section aria-labelledby="reto">
+                <h2 id="reto">1. El reto: decidir qué merece un token</h2>
+                <p>El guion de la práctica da una pista: un token se usa tres veces o más. La apliqué al pie
+                    de la letra. Si un valor aparece repetido y representa una decisión de diseño, va a
+                    <code>:root</code>; si es un ajuste único, se queda literal y anotado en la guía.</p>
+                <p>Por eso hay tokens de color, de espaciado, de tipografía, y también de radios, anchuras y
+                    sombra. Y por eso no los hay para el relleno de los enlaces de navegación
+                    (<code>0.4rem 0.7rem</code>), el borde de un píxel de las tablas, el radio pequeño del
+                    enlace de salto o el <code>outline-offset</code> de <code>0.2rem</code>. Tokenizar cada
+                    píxel habría llenado el <code>:root</code> de variables de un solo uso y habría hecho la
+                    hoja más difícil de leer, no más fácil.</p>
+            </section>
+
+            <section aria-labelledby="root">
+                <h2 id="root">2. Lo que hay en <code>:root</code></h2>
+                <p>La paleta base son cuatro colores: Burnt Sienna <code>#ae5224</code>, Yellow Orange
+                    <code>#f99d1b</code>, Artemesia Green <code>#709390</code> y Helvetia Blue
+                    <code>#005b8d</code>. Encima están los tokens semánticos, que dicen para qué sirve el
+                    color y no cómo se llama: <code>--ink</code> para el texto, <code>--paper</code> para el
+                    fondo, <code>--surface</code> para las tarjetas, <code>--focus</code> para el foco y
+                    <code>--link</code> para los enlaces.</p>
+                <p>El espaciado es una escala de 4 píxeles en <code>rem</code>, con dos atajos fluidos para
+                    los dos <code>clamp()</code> que antes estaban a pelo en <code>main</code> y en
+                    <code>article</code>:</p>
+<pre><code>:root {
+  --helvetia-blue: #005b8d;
+  --ink: #202624;
+  --paper: #f8f5ed;
+
+  /* Escala de 4 px en multiplos de 0.25rem */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 2rem;
+  --space-8: 2.5rem;
+  --space-section: clamp(1.25rem, 4vw, 3rem);
+  --space-card: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Tipografia */
+  --font-base: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: 0.95rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-h2: clamp(1.35rem, 3vw, 1.75rem);
+  --text-h1: clamp(2rem, 5vw, 3rem);
+  --leading-base: 1.65;
+  --leading-tight: 1.2;
+}</code></pre>
+                <p>A escala se lee de un vistazo: <code>--space-1</code> es la mitad de <code>--space-2</code>
+                    y <code>--space-6</code> es el doble de <code>--space-4</code>. La IA propuso un escalón
+                    más, <code>--space-10</code> para 3rem, y lo quité porque no llegaba a tres usos.</p>
+            </section>
+
+            <section aria-labelledby="unidades">
+                <h2 id="unidades">3. Unidades y aplicación en componentes</h2>
+                <p>El espaciado y la tipografía están en <code>rem</code> para que la web escale cuando el
+                    usuario sube el tamaño de letra del navegador. El <code>px</code> queda solo en bordes de
+                    un píxel. Los <code>clamp()</code> con <code>vw</code> aparecen en los dos rellenos
+                    fluidos y en los titulares, siempre con mínimo y máximo para que no crezcan sin control.</p>
+                <p>El resultado en las reglas es corto. El <code>h2</code> toma margen y tamaño de dos
+                    tokens; las celdas de tabla toman el relleno de la escala y el borde de la paleta:</p>
+<pre><code>h2 {
+  margin-top: var(--space-6);
+  font-size: var(--text-h2);
+}
+
+.tabla-scroll th,
+.tabla-scroll td {
+  padding: var(--space-2);
+  border: 1px solid var(--artemesia-green);
+}</code></pre>
+                <p>Para enseñar el sistema sin abrir la hoja entera monté
+                    <code>docs/interfaz/style-guide.html</code>, una página que enlaza el mismo
+                    <code>styles.css</code> y muestra los colores con su hex, la escala de espaciado con
+                    barras del tamaño real, los tres tamaños de texto y una tabla de ejemplo. La guía
+                    escrita está en <code>docs/interfaz/guia-estilos.md</code>.</p>
+                <div class="galeria-capturas">
+                    <figure>
+                        <img src="../../../img/portfolio06/guia-estilos.jpg" width="780" height="1555"
+                             alt="Página de la guía de estilos: muestras de los colores de la paleta con su token y su hex, y barras de la escala de espaciado de --space-1 a --space-8."
+                             srcset="../../../img/portfolio06/guia-estilos-480w.jpg 480w, ../../../img/portfolio06/guia-estilos-720w.jpg 720w"
+                             sizes="(max-width: 720px) 90vw, 500px" loading="lazy">
+                        <figcaption>La guía de estilos: color, espaciado y tipografía con los tokens a la
+                            vista.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section aria-labelledby="devtools">
+                <h2 id="devtools">4. La prueba en DevTools: cambiar un token y mirar qué se mueve</h2>
+                <p>La demostración se hace sobre <code>proyectos.html</code>, que tiene cabecera, titular,
+                    tabla y enlaces en la misma pantalla, con el Editor de estilos de Firefox abierto sobre
+                    <code>styles.css</code>. No pulsé Guardar, así que el archivo del disco no cambió: al
+                    recargar todo volvió a su valor original.</p>
+                <p>Cambié <code>--helvetia-blue</code> de <code>#005b8d</code> a <code>#b00020</code>. Se
+                    tiñeron la cabecera del sitio y las dos filas de cabecera de la tabla. El titular
+                    <code>h1</code> y los enlaces no cambiaron, y no es un fallo: estaba en modo oscuro, y
+                    ese bloque redefine <code>--heading</code> y <code>--link</code> a Yellow Orange. En
+                    modo claro se habrían teñido también. Un solo token, varios componentes, ninguna regla
+                    de componente tocada.</p>
+                <div class="galeria-capturas">
+                    <figure>
+                        <img src="../../../img/portfolio06/devtools-color.jpg" width="1863" height="1191"
+                             alt="Firefox con proyectos.html y el Editor de estilos: en :root, --helvetia-blue vale #b00020 y la cabecera y las cabeceras de la tabla se ven en rojo."
+                             srcset="../../../img/portfolio06/devtools-color-480w.jpg 480w, ../../../img/portfolio06/devtools-color-720w.jpg 720w, ../../../img/portfolio06/devtools-color-1080w.jpg 1080w"
+                             sizes="(max-width: 720px) 90vw, 720px" loading="lazy">
+                        <figcaption><code>--helvetia-blue</code> a <code>#b00020</code>: cabecera y
+                            cabeceras de tabla en rojo.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../../../img/portfolio06/devtools-espaciado.jpg" width="1863" height="1191"
+                             alt="Firefox con proyectos.html y el Editor de estilos: en :root, --space-2 vale 1rem y se aprecia más separación en la navegación y más relleno en las celdas de la tabla."
+                             srcset="../../../img/portfolio06/devtools-espaciado-480w.jpg 480w, ../../../img/portfolio06/devtools-espaciado-720w.jpg 720w, ../../../img/portfolio06/devtools-espaciado-1080w.jpg 1080w"
+                             sizes="(max-width: 720px) 90vw, 720px" loading="lazy">
+                        <figcaption><code>--space-2</code> de <code>0.5rem</code> a <code>1rem</code>: más
+                            separación en la navegación y más relleno en la tabla.</figcaption>
+                    </figure>
+                </div>
+                <p>El segundo cambio mueve el <code>gap</code> de la navegación, el relleno de las celdas y
+                    del <code>caption</code> de la tabla, y el separador entre secciones. La tercera prueba
+                    fue <code>--space-section</code>, el relleno de <code>main</code>, que afecta a todas las
+                    páginas porque todas enlazan la misma hoja externa.</p>
+            </section>
+
+            <section aria-labelledby="webaim">
+                <h2 id="webaim">5. WebAIM: diecisiete parejas medidas en claro y oscuro</h2>
+                <p>Con los colores en tokens, medir el contraste es rellenar dos campos: el hex del texto y
+                    el hex del fondo. Guardé las capturas de las diecisiete parejas en
+                    <code>evidencias/Q7-Practica5.1/WebAim/</code> y monté una galería con el ratio y la
+                    evaluación de cada una en <code>evidencias/Q7-Practica5.1/contraste-webaim.html</code>.
+                    Para texto normal, AA pide 4.5:1 y AAA pide 7:1.</p>
+                <table>
+                    <caption>Ratios de contraste de la paleta, medidos con WebAIM</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Tema</th>
+                            <th scope="col">Pareja</th>
+                            <th scope="col">Ratio</th>
+                            <th scope="col">Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Claro</th>
+                            <td><code>--ink</code> sobre <code>--paper</code></td>
+                            <td>14.12:1</td>
+                            <td>AA y AAA</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Claro</th>
+                            <td><code>--on-strong</code> sobre <code>--helvetia-blue</code></td>
+                            <td>7.17:1</td>
+                            <td>AA y AAA</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Claro</th>
+                            <td><code>--subheading</code> sobre <code>--surface</code></td>
+                            <td>5.12:1</td>
+                            <td>AA; el texto grande pasa AAA</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Oscuro</th>
+                            <td><code>--ink</code> sobre <code>--paper</code></td>
+                            <td>15.51:1</td>
+                            <td>AA y AAA</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Oscuro</th>
+                            <td><code>--link</code> sobre <code>--surface</code></td>
+                            <td>7.2:1</td>
+                            <td>AA y AAA</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Oscuro</th>
+                            <td><code>--link-hover</code> sobre <code>--surface</code></td>
+                            <td>4.57:1</td>
+                            <td>AA, no AAA</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>El caso más incómodo es el foco de los enlaces de navegación: Yellow Orange sobre Helvetia
+                    Blue da 3.42:1. No pasa AA para texto normal, pero no es texto, es un indicador de foco,
+                    y para elementos de interfaz el mínimo es 3:1. El texto real sobre el amarillo usa
+                    <code>--on-accent</code> y da 7.23:1. En la guía y en el vídeo lo explico así para que
+                    no parezca que el 3.42 está escondido.</p>
+                <p>Al revisar la galería encontré un error mío: la pareja <code>--subheading #ae5224</code>
+                    sobre <code>--surface #fffdf8</code> decía 4.78:1 en el texto y en el <code>alt</code>,
+                    cuando la captura de esa misma pareja da 5.12:1. El 4.78 es el ratio de <code>#ae5224</code>
+                    sobre <code>--paper</code>, que es otra pareja. Corregí los dos sitios.</p>
+                <div class="galeria-capturas">
+                    <figure>
+                        <img src="../../../img/portfolio06/webaim-claro.jpg" width="890" height="904"
+                             alt="WebAIM Contrast Checker con foreground #AE5224 sobre background #FFFDF8: ratio 5.12:1, pasa AA en texto normal y AA y AAA en texto grande."
+                             srcset="../../../img/portfolio06/webaim-claro-480w.jpg 480w, ../../../img/portfolio06/webaim-claro-720w.jpg 720w"
+                             sizes="(max-width: 720px) 90vw, 340px" loading="lazy">
+                        <figcaption>Modo claro: <code>--subheading</code> sobre <code>--surface</code>,
+                            5.12:1.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../../../img/portfolio06/webaim-oscuro.jpg" width="905" height="1062"
+                             alt="WebAIM Contrast Checker con foreground #709390 sobre background #1D2725: ratio 4.57:1, pasa AA en texto normal y no llega a AAA."
+                             srcset="../../../img/portfolio06/webaim-oscuro-480w.jpg 480w, ../../../img/portfolio06/webaim-oscuro-720w.jpg 720w"
+                             sizes="(max-width: 720px) 90vw, 340px" loading="lazy">
+                        <figcaption>Modo oscuro: <code>--link-hover</code> sobre <code>--surface</code>,
+                            4.57:1.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section aria-labelledby="oscuro">
+                <h2 id="oscuro">6. Modo oscuro: se redefinen tokens, no componentes</h2>
+                <p>El modo oscuro ya estaba antes de esta práctica, pero es la mejor prueba de que los tokens
+                    funcionan. En <code>styles.css</code> hay dos bloques. <code>:root[data-theme="dark"]</code>
+                    se activa cuando el usuario pulsa el botón de la cabecera, y
+                    <code>@media (prefers-color-scheme: dark)</code> se aplica cuando el sistema operativo
+                    está en oscuro y el usuario no ha elegido nada.</p>
+                <p>Ninguno de los dos reescribe componentes: cambian <code>--ink</code>, <code>--paper</code>,
+                    <code>--surface</code>, <code>--on-strong</code>, <code>--focus</code>, <code>--link</code>,
+                    <code>--link-hover</code>, <code>--heading</code>, <code>--subheading</code> y
+                    <code>--card-shadow</code>. Las reglas de los componentes siguen usando
+                    <code>var(--ink)</code> o <code>var(--surface)</code> y se adaptan solas. El botón está
+                    en <code>theme.js</code>: guarda la preferencia en <code>localStorage</code> y pone
+                    <code>data-theme</code> en el <code>html</code>. Por eso el bloque del sistema lleva
+                    <code>:root:not([data-theme])</code>, para no pisar la elección manual.</p>
+            </section>
+
+            <section aria-labelledby="ia">
+                <h2 id="ia">7. La guía, las evidencias y la parte de la IA</h2>
+                <p>La entrega se apoya en tres documentos: <code>docs/interfaz/guia-estilos.md</code> con las
+                    tablas de tokens, unidades, ejemplos correctos e incorrectos y pasos de DevTools;
+                    <code>docs/interfaz/style-guide.html</code> con las muestras; y
+                    <code>docs/interfaz/guion-video-5.1.md</code> con el guion de la grabación. Las capturas
+                    del proceso con IA están en <code>evidencias/Q7-Practica5.1/UsoIA/</code>, explicadas en
+                    <code>uso-ia.html</code>.</p>
+                <p>La paleta la elegí yo antes de esta práctica y la validé con WebAIM. A la IA le pedí que
+                    sustituyera los valores repetidos por tokens, que me propusiera la escala de espaciado y
+                    que revisara las rutas de las evidencias. La propuesta de escala venía con un token de
+                    más y lo recorté. El registro de cada cambio está en los comentarios de la cabecera de
+                    <code>styles.css</code> y en <code>ContextoIA/memoriaagente.md</code>. Y el error del
+                    4.78 apareció al repasar la galería con calma, no durante la práctica.</p>
+            </section>
+
+            <section aria-labelledby="serie">
+                <h2 id="serie">Serie: elaboración del sitio</h2>
+                <ul>
+                    <li><a href="portfolio01planificacion.html">Portfolio 01 - Planificación</a></li>
+                    <li><a href="portfolio02construccion.html">Portfolio 02 - Construcción</a></li>
+                    <li><a href="portfolio03validacion.html">Portfolio 03 - Validación y accesibilidad</a></li>
+                    <li><a href="portfolio04tablasgaleria.html">Portfolio 04 - Tablas y galería</a></li>
+                    <li><a href="portfolio05formularios.html">Portfolio 05 - Formularios</a></li>
+                    <li><a href="portfolio06tokenscss.html" aria-current="page">Portfolio 06 - Tokens CSS (esta entrada)</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <p>Christian Comes - diciembre de 2026</p>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Portfolio 06 - Tokens CSS: cambiar un valor y verlo en toda la web",
+      "url": "https://christiancomes.github.io/Portfolio/content/posts/portfolio/portfolio06tokenscss.html",
+      "inLanguage": "es-ES",
+      "author": { "@type": "Person", "name": "Christian Comes" },
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "associatedMedia": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio06/guia-estilos.jpg",
+          "name": "Guía de estilos con la paleta y la escala de espaciado.",
+          "width": { "@type": "QuantitativeValue", "value": 780, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1555, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio06/devtools-color.jpg",
+          "name": "DevTools de Firefox con --helvetia-blue cambiado a #b00020 en :root.",
+          "width": { "@type": "QuantitativeValue", "value": 1863, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1191, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio06/devtools-espaciado.jpg",
+          "name": "DevTools de Firefox con --space-2 cambiado a 1rem en :root.",
+          "width": { "@type": "QuantitativeValue", "value": 1863, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1191, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio06/webaim-claro.jpg",
+          "name": "WebAIM Contrast Checker: #ae5224 sobre #fffdf8, 5.12:1.",
+          "width": { "@type": "QuantitativeValue", "value": 890, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 904, "unitText": "px" }
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "../../../img/portfolio06/webaim-oscuro.jpg",
+          "name": "WebAIM Contrast Checker: #709390 sobre #1d2725, 4.57:1.",
+          "width": { "@type": "QuantitativeValue", "value": 905, "unitText": "px" },
+          "height": { "@type": "QuantitativeValue", "value": 1062, "unitText": "px" }
+        }
+      ]
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Inventario de hardware del clúster Nucster: nodos y dispositivos de red en su estado inicial, conservado como acceso directo histórico.">
+    <meta name="author" content="Christian Comes">
+    <meta property="og:title" content="Inventario de hardware - Nucster (histórico)">
+    <meta property="og:description" content="Inventario de hardware del clúster Nucster: nodos y dispositivos de red en su estado inicial, conservado como acceso directo histórico.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://christiancomes.github.io/Portfolio/content/posts/nucster/inventario.html">
+    <meta property="og:image" content="https://christiancomes.github.io/Portfolio/img/ChristianComes.jpg">
+    <title>Inventario de hardware - Nucster (histórico)</title>
+    <link rel="stylesheet" href="../../../styles.css">
+    <script src="../../../theme.js" defer></script>
+    </head>
+
+<body>
+        <a href="#inventario">Saltar al contenido</a>
+<header>
+        <p>Christian Comes - Inventario de hardware del Homelab</p>
+<nav aria-label="Navegación principal">
+  <a href="../../../index.html">Inicio</a>
+  <a href="../../../sobremi.html">Sobre mí</a>
+  <a href="../../../contacto.html">Contacto</a>
+  <a href="../../../proyectos.html">Proyectos</a>
+  <a href="inventario.html" aria-current="page">Inventario de Nucster</a>
+  <a href="../../../cv-es.html">CV</a>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+  </button>
+</nav>
+    </header>
+    <main id="inventario">
+        <h1>Inventario de hardware de Nucster</h1>
+        <p>Esta página no es una entrada de blog: es un acceso directo y estable al hardware del proyecto.
+            Conserva el inventario en su estado inicial (Día 1), tal y como se documentó en la entrada
+            <a href="cluster02primerospasos.html">Clúster 02 - Primeros pasos</a>. Cada vez que el clúster
+            cambie de hardware, esta página documentará la nueva configuración.</p>
+
+        <section aria-labelledby="nodos">
+            <h2 id="nodos">Nodos</h2>
+            <div class="tabla-scroll" role="region" aria-label="Inventario de nodos con desplazamiento horizontal" tabindex="0">
+                <table>
+                    <caption>Inventario de Nodos</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nodo</th>
+                            <th scope="col">Modelo</th>
+                            <th scope="col">CPU</th>
+                            <th scope="col">RAM</th>
+                            <th scope="col">SSD</th>
+                            <th scope="col">IP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">nucster10</th>
+                            <td>NUC6CAYH</td>
+                            <td>Celeron J3455</td>
+                            <td>8 GB</td>
+                            <td>Crucial BX500 1 TB</td>
+                            <td>192.168.1.10</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">nucster20</th>
+                            <td>NUC6CAYH</td>
+                            <td>Celeron J3455</td>
+                            <td>8 GB</td>
+                            <td>Crucial BX500 1 TB</td>
+                            <td>192.168.1.20</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">nucster30</th>
+                            <td>NUC6CAYH</td>
+                            <td>Celeron J3455</td>
+                            <td>8 GB</td>
+                            <td>Samsung 860 EVO 250 GB</td>
+                            <td>192.168.1.30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section aria-labelledby="dispositivos">
+            <h2 id="dispositivos">Otros dispositivos</h2>
+            <div class="tabla-scroll" role="region" aria-label="Otros dispositivos con desplazamiento horizontal" tabindex="0">
+                <table>
+                    <caption>Inventario de otros dispositivos</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Marca</th>
+                            <th scope="col">Modelo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Switch gestionado</td>
+                            <td>Zyxel</td>
+                            <td>GS1200-8</td>
+                        </tr>
+                        <tr>
+                            <td>Adaptador de red</td>
+                            <td>RyuuOto</td>
+                            <td>1000 Mbps</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Christian Comes - octubre de 2026</p>
+    </footer>
+</body>
+</html>
